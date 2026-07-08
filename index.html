@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 - IPTV Live</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
+    <style>
+        .channel-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        /* ออกแบบสกรอลบาร์ (Scrollbar) ให้สวยงามและเห็นได้ชัดเจน */
+        #channel-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        #channel-list::-webkit-scrollbar-track {
+            background: #0f172a; /* สีกราวด์ของแทร็ก */
+            border-radius: 8px;
+        }
+        #channel-list::-webkit-scrollbar-thumb {
+            background: #334155; /* สีของแถบเลื่อนปกติ */
+            border-radius: 8px;
+            border: 2px solid #0f172a;
+        }
+        #channel-list::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b; /* สีของแถบเลื่อนตอนเอาเมาส์ไปชี้ */
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <header class="bg-gray-900 border-b border-gray-800 py-4 px-6 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-trophy text-amber-500 text-3xl animate-pulse"></i>
+                <div>
+                    <h1 class="text-xl font-bold tracking-wide text-white">WORLD CUP 2026 IPTV</h1>
+                    <p class="text-xs text-gray-400">ระบบสตรีมมิ่งฟุตบอลโลกช่องทางธรรมชาติ</p>
+                </div>
+            </div>
+            <div class="bg-gray-800 px-4 py-1.5 rounded-full border border-gray-700 text-xs text-emerald-400 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Streaming Ready
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-2 flex flex-col gap-6">
+            <div class="bg-black rounded-xl overflow-hidden shadow-2xl border border-gray-800 aspect-video relative group">
+                <video id="video-player" controls autoplay class="w-full h-full object-contain"></video>
+                <div id="player-overlay" class="absolute inset-0 bg-gray-900/90 flex flex-col justify-center items-center p-4 text-center">
+                    <i class="fa-solid fa-circle-play text-6xl text-amber-500 mb-3 cursor-pointer hover:scale-110 transition"></i>
+                    <p class="text-lg font-medium text-white" id="overlay-text">กรุณาเลือกช่องรายการที่ต้องการรับชมจากรายการขวามือ</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 p-4 rounded-xl border border-gray-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-500">กำลังรับชม:</span>
+                    <h2 id="current-channel-title" class="text-lg font-bold text-white mt-0.5">ยังไม่ได้เลือกช่อง</h2>
+                </div>
+                <div id="stream-tech" class="text-xs bg-gray-800 text-gray-300 px-3 py-1 rounded border border-gray-700 font-mono hidden">
+                    PLAYER: NATIVE
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-gray-900 to-amber-950/20 p-6 rounded-xl border border-amber-500/20 shadow-lg flex flex-col md:flex-row items-center gap-6">
+                <div class="bg-white p-2 rounded-lg shadow-md shrink-0">
+                    <img src="https://img2.pic.in.th/298897.jpg" alt="Support QR Code" class="w-36 h-36 object-contain">
+                </div>
+                <div class="flex-grow text-center md:text-left">
+                    <h3 class="text-amber-500 font-bold text-lg mb-1">
+                        <i class="fa-solid fa-heart mr-1 text-red-500"></i> ร่วมสนับสนุนช่องทางธรรมชาติ
+                    </h3>
+                    <p class="text-gray-300 text-sm mb-4">ร่วมสนับสนุนช่องทางธรรมชาติ ฟุตบอลโลกครั้งนี้ได้ที่นี่ เพื่อเป็นกำลังใจในการพัฒนาระบบและอัปเดตลิงก์สตรีมตลอดการแข่งขัน</p>
+                    
+                    <hr class="border-gray-800 my-3">
+                    
+                    <p class="text-xs text-gray-400 mb-2">หากดูไม่ได้หรือติดปัญหา ติดต่อได้ที่นี่:</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                        <a href="https://line.me/R/ti/p/%40984pycxc" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-4 py-2 rounded-lg transition shadow-md">
+                            <i class="fa-brands fa-line text-lg"></i> Line : @984pycxc
+                        </a>
+                        <a href="https://www.facebook.com/share/1LmPoFE5aj/" target="_blank" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium px-4 py-2 rounded-lg transition shadow-md">
+                            <i class="fa-brands fa-facebook text-lg"></i> Facebook Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 rounded-xl border border-gray-800 flex flex-col h-[650px] overflow-hidden shadow-2xl">
+            <div class="p-4 border-b border-gray-800 bg-gray-900/50 sticky top-0 z-10">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-500 text-sm"></i>
+                    <input type="text" id="search-channel" placeholder="ค้นหาช่องรายการ..." class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-9 pr-4 py-2 text-sm focus:outline-none focus:border-amber-500 transition text-gray-200">
+                </div>
+            </div>
+
+            <div id="channel-list" class="flex-grow overflow-y-auto p-4 space-y-2 max-h-[580px]">
+                </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-950 border-t border-gray-900 py-4 px-6 text-center text-xs text-gray-500">
+        &copy; 2026 World Cup Natural Streams. พัฒนาขึ้นเพื่อความบันเทิงและการรับชมฟุตบอลโลกทางเลือกเท่านั้น
+    </footer>
+
+    <script>
+        // อัปเดตและเรียงลำดับช่องรายการตามผังใหม่ล่าสุด (.xspf)
+        const channels = [
+            { name: "FOX 01", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/109548" },
+            { name: "TSN1 CA 01", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1621" },
+            { name: "BBC One UK 01", url: "http://163.172.64.96:2017/live/GBa19qrcQYa3/u2c8FLfgkK/234.ts" },
+            { name: "BBC Two UK", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/98852" },
+            { name: "ITV1 UK 01", url: "http://163.172.64.96:2017/live/GBa19qrcQYa3/u2c8FLfgkK/239.ts" },
+            { name: "TSN 4K CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/119333" },
+            { name: "D SPORT1", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465848" },
+            { name: "D SPORT2", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465845" },
+            { name: "FIFAWC 2026 GAME 01", url: "http://wickediptv.xyz/Randall123/Randall321/340018" },
+            { name: "FIFAWC 2026 GAME 03", url: "http://wickediptv.xyz/Randall123/Randall321/340017" },
+            { name: "FIFAWC 2026 GAME 04", url: "http://wickediptv.xyz/Randall123/Randall321/340016" },
+            { name: "FIFAWC 2026 GAME 02", url: "http://wickediptv.xyz/Randall123/Randall321/340019" },
+            { name: "FOX 02", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/109511" },
+            { name: "FOX 03", url: "http://stream.cammonitorplus.net/1752/index.m3u8" },
+            { name: "NOW Sports 618", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465863" },
+            { name: "NOW Sports 616 4K", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465865" },
+            { name: "NOW Sports 619", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465861" },
+            { name: "Fussball TV 1 4K DE", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465825" },
+            { name: "Fussball TV 2 4K DE", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465822" },
+            { name: "Fussball TV 3 4K DE", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465809" },
+            { name: "TSN1 CA 02", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1622" },
+            { name: "TSN1 CA 04", url: "http://wickediptv.xyz/Randall123/Randall321/53805" },
+            { name: "TSN2 CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1622" },
+            { name: "TSN3 CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1623" },
+            { name: "TSN4 CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1624" },
+            { name: "TSN5 CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/1625" },
+            { name: "TSN 4K", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465866" },
+            { name: "BBC One UK 02", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/98853" },
+            { name: "BBC One UK 04", url: "http://wickediptv.xyz/Randall123/Randall321/53842" },
+            { name: "ITV1 UK 02", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/98826" },
+            { name: "ITV1 UK 03", url: "http://ahhshitherewegoagain.sytes.net:2096/Shawnda/3741562890/825512" },
+            { name: "ITV1 UK 04", url: "http://wx78.vpn-cloud.icu:8080/p3v23bcwj2/j9iyghyczo/22223" },
+            { name: "ITV1 UK 05", url: "http://x88tv.co/942126879465/526468117856/279001" },
+            { name: "ITV1 UK 06", url: "http://hanaiptv.com:8080/eStGiLLACr/Ns3Y47v3rb/1985" },
+            { name: "FS1 01", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/120160" },
+            { name: "FS1 03", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/328813" },
+            { name: "FS1 05", url: "http://wickediptv.xyz/Randall123/Randall321/53390" },
+            { name: "Telemundo 01", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/109764" },
+            { name: "Telemundo 02", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/110009" },
+            { name: "CTV CA", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/36917" },
+            { name: "ITV4 UK", url: "http://89.187.179.148:826/anto.j/c9yJDcXyPe/98823" },
+            { name: "NOW Sports 617 4K", url: "http://10k.lucastv.pro/2c99755ae255/gJnMAT2/465864" }
+        ];
+
+        const video = document.getElementById('video-player');
+        const overlay = document.getElementById('player-overlay');
+        const overlayText = document.getElementById('overlay-text');
+        const channelList = document.getElementById('channel-list');
+        const currentTitle = document.getElementById('current-channel-title');
+        const techBadge = document.getElementById('stream-tech');
+        const searchInput = document.getElementById('search-channel');
+
+        let currentHls = null;
+        let currentMpegtsPlayer = null;
+
+        function destroyPlayers() {
+            if (currentHls) {
+                currentHls.destroy();
+                currentHls = null;
+            }
+            if (currentMpegtsPlayer) {
+                currentMpegtsPlayer.pause();
+                currentMpegtsPlayer.unload();
+                currentMpegtsPlayer.detachMediaElement();
+                currentMpegtsPlayer.destroy();
+                currentMpegtsPlayer = null;
+            }
+        }
+
+        function playStream(url, name) {
+            destroyPlayers();
+            overlay.classList.add('hidden');
+            currentTitle.innerText = name;
+            techBadge.classList.remove('hidden');
+
+            const lowercaseUrl = url.toLowerCase();
+
+            // 1. ตรวจสอบเงื่อนไข HLS (.m3u8)
+            if (lowercaseUrl.includes('.m3u8')) {
+                techBadge.innerText = "ENGINE: HLS.JS";
+                if (Hls.isSupported()) {
+                    currentHls = new Hls({ maxMaxBufferLength: 10, enableWorker: true });
+                    currentHls.loadSource(url);
+                    currentHls.attachMediaElement(video);
+                    currentHls.on(Hls.Events.MANIFEST_PARSED, function() {
+                        video.play().catch(e => console.log("Autoplay blocked:", e));
+                    });
+                    currentHls.on(Hls.Events.ERROR, function (event, data) {
+                        if (data.fatal) handlePlayerError();
+                    });
+                } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                    video.src = url;
+                    video.play();
+                } else {
+                    alert("เบราว์เซอร์ไม่รองรับการเล่นไฟล์สตรีมมิ่ง HLS");
+                }
+            }
+            // 2. ตรวจสอบเงื่อนไข MPEG-TS (.ts หรือ Direct Stream)
+            else if (lowercaseUrl.includes('.ts') || mpegts.getFeatureList().mseLivePlayback) {
+                techBadge.innerText = "ENGINE: MPEGTS.JS";
+                try {
+                    currentMpegtsPlayer = mpegts.createPlayer({
+                        type: 'mse',
+                        isLive: true,
+                        url: url
+                    }, {
+                        liveBufferLatencyChaser: true,
+                        enableStashBuffer: false
+                    });
+                    currentMpegtsPlayer.attachMediaElement(video);
+                    currentMpegtsPlayer.load();
+                    currentMpegtsPlayer.play().catch(e => {
+                        fallbackToNative(url);
+                    });
+                } catch (error) {
+                    fallbackToNative(url);
+                }
+            } 
+            // 3. Fallback สำหรับเคสอื่นๆ
+            else {
+                fallbackToNative(url);
+            }
+        }
+
+        function fallbackToNative(url) {
+            techBadge.innerText = "ENGINE: NATIVE VIDEO";
+            video.src = url;
+            video.load();
+            video.play().catch(e => console.log("Direct stream error:", e));
+        }
+
+        function handlePlayerError() {
+            overlay.classList.remove('hidden');
+            overlayText.innerHTML = `<span class="text-red-500 font-bold"><i class="fa-solid fa-triangle-exclamation"></i> ไม่สามารถโหลดสตรีมนี้ได้</span><br><span class="text-xs text-gray-400">เซิร์ฟเวอร์ต้นทางอาจปิดตัวลง หรือติดปัญหา Mixed Content (HTTP)</span>`;
+            techBadge.classList.add('hidden');
+        }
+
+        // ฟังก์ชันเรนเดอร์รายชื่อช่องรายการลงบน UI
+        function renderChannels(channelsToRender) {
+            channelList.innerHTML = '';
+            if(channelsToRender.length === 0) {
+                channelList.innerHTML = `<p class="text-center text-gray-500 text-sm py-8">ไม่พบช่องรายการที่ค้นหา</p>`;
+                return;
+            }
+
+            channelsToRender.forEach((channel, index) => {
+                const card = document.createElement('div');
+                card.className = "channel-card flex items-center justify-between p-3.5 bg-gray-950 hover:bg-gray-800/80 rounded-lg border border-gray-800/60 cursor-pointer transition text-left group";
+                
+                let typeBadge = '<span class="text-[10px] bg-sky-950 text-sky-400 border border-sky-800/50 px-1.5 py-0.5 rounded">HTTP</span>';
+                if(channel.url.includes('.m3u8')) {
+                    typeBadge = '<span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/50 px-1.5 py-0.5 rounded">M3U8</span>';
+                } else if(channel.url.includes('.ts')) {
+                    typeBadge = '<span class="text-[10px] bg-amber-950 text-amber-400 border border-amber-800/50 px-1.5 py-0.5 rounded">TS</span>';
+                } else if(channel.name.includes('4K')) {
+                    typeBadge = '<span class="text-[10px] bg-purple-950 text-purple-400 border border-purple-800/50 px-1.5 py-0.5 rounded">4K</span>';
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden mr-2">
+                        <div class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center font-bold text-xs text-gray-400 group-hover:bg-amber-500 group-hover:text-black transition shrink-0">
+                            ${index + 1}
+                        </div>
+                        <div class="truncate">
+                            <h4 class="text-sm font-semibold text-gray-200 group-hover:text-white truncate">${channel.name}</h4>
+                            <p class="text-[10px] text-gray-500 truncate mt-0.5">${channel.url}</p>
+                        </div>
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2">
+                        ${typeBadge}
+                        <i class="fa-solid fa-play text-gray-600 group-hover:text-amber-500 text-xs transition"></i>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.channel-card').forEach(c => c.classList.remove('border-amber-500', 'bg-gray-800'));
+                    card.classList.add('border-amber-500', 'bg-gray-800');
+                    playStream(channel.url, channel.name);
+                });
+
+                channelList.appendChild(card);
+            });
+        }
+
+        // ระบบการค้นหาช่องรายการ (Search Filtering)
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.toLowerCase();
+            const filtered = channels.filter(channel => 
+                channel.name.toLowerCase().includes(keyword) || 
+                channel.url.toLowerCase().includes(keyword)
+            );
+            renderChannels(filtered);
+        });
+
+        // สั่งให้โหลดรายชื่อช่องเริ่มต้นทั้งหมด
+        renderChannels(channels);
+    </script>
+</body>
+</html>
